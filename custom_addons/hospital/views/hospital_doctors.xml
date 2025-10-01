@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <!-- action-->
+    <record model = "ir.actions.act_window" id="doctor_action" >
+        <field name ="name">doctors</field>
+        <field name ="res_model">hospital.doctor</field>
+        <field name ="view_mode">tree,form</field>
+
+    </record>
+
+
+    <!-- menu -->
+    <menuitem id ="hospital.main_doctors"  name = "doctors" action = "doctor_action"/>
+</odoo>

@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <data>
+        <!-- tree -->
+        <record model = "ir.ui.view" id = "doctors_nameOfView_view">
+            <field name = "name">doctor.tree</field>
+            <field name = "model">hospital.doctor</field>
+            <field name = "arch" type = "xml">
+                <tree string="Doctors">
+                    <field name="name" colspan ="5" width = "48"/>
+                    <field name="age" colspan ="5" width = "68"/>
+                    <field name="specialist" colspan ="5" width = "78"/>
+                    <field name="salary" colspan ="5" width = "90"/>
+                    <field name="is_active" colspan ="5" width = "100"/>
+              </tree>
+
+
+            </field>
+
+        </record>
+        <!-- Search View -->
+         <record model="ir.ui.view" id="hospital_doctor_search_view">
+            <field name="name">hospital.doctor.search</field>
+            <field name="model">hospital.doctor</field>
+            <field name="arch" type="xml">
+                <search string="Search Doctors">
+                    <field name="name"/>
+                    <field name="specialist"/>
+                    <field name="is_active"/>
+                    <!-- group of filters -->
+                    <filter string="Active Doctors" name="active_doctors" domain="[('is_active','=',True)]"/>
+                    <filter string="Inactive Doctors" name="inactive_doctors" domain="[('is_active','=',False)]"/>
+                </search>
+            </field>
+        </record>
+         <!-- Form View -->
+        <record model="ir.ui.view" id="hospital_doctor_form_view">
+            <field name="name">hospital.doctor.form</field>
+            <field name="model">hospital.doctor</field>
+            <field name="arch" type="xml">
+                <form string="Doctor">
+                    <sheet>
+                        <group>
+                            <field name="name"/>
+                            <field name="age"/>
+                            <field name="specialist"/>
+                            <field name="salary"/>
+                            <field name="data_of_birth"/>
+                            <field name="is_active"/>
+                            <field name="partner_ids"/>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+    </data>
+</odoo>

@@ -1,0 +1,61 @@
+cd /d "D:\cs\my\Odoo T"
+cd odoo
+venv311\Scripts\activate
+python odoo-bin -d odoo17 -r odoo -w odoo
+http://localhost:8069
+python odoo-bin scaffold ditefacts "D:\cs\my\Odoo T\custom_addons"
+python odoo-bin -d odoo17 -r odoo -w odoo --addons-path="odoo/addons,D:\cs\my\Odoo T\custom_addons"
+python odoo-bin -d odoo17 -r odoo -w odoo --addons-path="D:\cs\my\Odoo T\odoo\addons,D:\cs\my\Odoo T\custom_addons"
+--------------------------------------------------------
+git clone https://github.com/odoo/odoo.git --depth 1 --branch 17.0
+cd odoo
+python --version
+============================
+py --list
+---------------------
+Installed Pythons found by py Launcher:
+ -3.13-64 *
+ -3.11-64
+-------------------------
+py -3.11   # يشغّل Python 3.11
+py -3.13   # يشغّل Python 3.13
+py -3.11 -m pip install odoo
+py -3.11 -m venv venv311
+py -3.13 -m venv venv313
+venv311\Scripts\activate
+exit()
+=============================
+py -3.11 --version
+---------------------
+Python 3.11.9
+-------------------------------
+python -m pip install --upgrade pip
+pip install -r requirements.txt
+========================================
+تأكد إن البورت 5432 مفتوح
+
+بعد تشغيل PostgreSQL افتح CMD واكتب:
+netstat -ano | findstr 5432
+
+افتح Services في ويندوز:
+
+Win + R → اكتب services.msc → Enter.
+
+هتنزل لتحت وتدور على خدمة اسمها مثلًا:
+postgresql-x64-16
+"C:\Program Files\PostgreSQL\16\bin\psql.exe" -U postgres
+CREATE USER odoo WITH PASSWORD 'odoo';
+CREATE DATABASE odoo OWNER odoo;
+ALTER USER odoo CREATEDB;
+\q
+Database odoo not initialized, you can force it with `-i base`
+python odoo-bin -d odoo -r odoo -w odoo -i base
+python odoo-bin -d odoo17 -r odoo -w odoo
+http://localhost:8069
+========================================
+cd "D:\cs\my\Odoo T\odoo"
+venv311\Scripts\python.exe odoo-bin scaffold my_new_module "D:\cs\my\Odoo T\custom_addons"
+
+
+
+
